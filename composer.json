@@ -1,0 +1,45 @@
+{
+  "name": "pwsdotru/xsd2json",
+  "description": "Convert XSD to JSON Schema",
+  "license": "GPL-3.0-or-later",
+  "authors": [
+    {
+      "name": "Aleksandr Novikov",
+      "email": "pwsdotru@gmail.com",
+      "homepage": "https://github.com/pwsdotru"
+    }
+  ],
+  "keywords": [
+    "xsd", "json", "json schema"
+  ],
+  "require": {
+    "php": ">=8.3",
+    "ext-json": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "12.*",
+    "squizlabs/php_codesniffer": "4.*",
+    "phpstan/phpstan": "^2.2",
+    "phpstan/phpstan-phpunit": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Xsd2Json\\": "src/"
+    }
+  },
+  "bin": [
+    "xsd2json"
+  ],
+  "scripts": {
+    "test": "vendor/bin/phpunit -c phpunit.xml",
+    "style:check": "vendor/bin/phpcs",
+    "style:fix": "vendor/bin/phpcbf",
+    "check": "php check-client.php",
+    "analyse": "vendor/bin/phpstan analyse --ansi",
+    "git:prepush": [
+      "@style:check",
+      "@test",
+      "@analyse"
+    ]
+  }
+}
