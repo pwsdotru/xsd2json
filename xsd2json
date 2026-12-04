@@ -3,4 +3,14 @@
 
 declare(strict_types=1);
 
-echo("XSD2JSON Test\n");
+if (array_key_exists('_composer_autoload_path', $GLOBALS)) {
+    require_once($GLOBALS['_composer_autoload_path']);
+} else {
+    require_once(__DIR__ . "/vendor/autoload.php");
+}
+
+use Xsd2Json\Processor;
+
+$processor = new Processor();
+
+$processor->run();
